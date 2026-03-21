@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Integer, DateTime, JSON, Boolean
+from sqlalchemy import Column, String, Integer, TIMESTAMP, JSON, Boolean
 from sqlalchemy.orm import DeclarativeBase
 from datetime import datetime
 import uuid
@@ -10,29 +10,19 @@ class ParkingSession(Base):
     __tablename__ = "parking_sessions"
 
     id         = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
-    created_at = Column(DateTime, default=datetime.utcnow)
+    created_at = Column(TIMESTAMP(timezone=True), default=datetime.utcnow)
 
-    # from receipt scan
-    entry_time            = Column(DateTime)
-    deadline              = Column(DateTime)
-
-    # your buffer (user configurable)
+    entry_time            = Column(TIMESTAMP(timezone=True))
+    deadline              = Column(TIMESTAMP(timezone=True))
     buffer_minutes        = Column(Integer)
-
-    # from Google Maps
     journey_minutes       = Column(Integer)
-    max_board_train_time  = Column(DateTime)
-    must_board_train      = Column(DateTime)
+    max_board_train_time  = Column(TIMESTAMP(timezone=True))
+    must_board_train      = Column(TIMESTAMP(timezone=True))
     metro_line            = Column(String)
-
-    # calculated schedule
-    must_finish_gym       = Column(DateTime)
-    must_finish_work      = Column(DateTime)
-
-    # push notification
+    must_finish_gym       = Column(TIMESTAMP(timezone=True))
+    must_finish_work      = Column(TIMESTAMP(timezone=True))
     push_subscription     = Column(JSON)
     notified              = Column(Boolean)
-
-    # agent
     agent_status          = Column(String)
     error_message         = Column(String)
+    notification_message = Column(String)

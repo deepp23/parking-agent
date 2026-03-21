@@ -25,3 +25,4 @@ class ParkingState(BaseModel):
 
     # control
     error: Optional[str] = None
+    notification_message: Optional[str] = None
